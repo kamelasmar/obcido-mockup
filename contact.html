@@ -87,7 +87,8 @@
     </div>
   </section>
   <section class="contact-wrap">
-    <form class="contact-form reveal" onsubmit="return false" aria-label="Contact form">
+    <!-- Delivers to info@obcido.com. Mockup opens the visitor's email app; on the live site use the platform form block (e.g. Squarespace) set to send to info@obcido.com. -->
+    <form class="contact-form reveal" id="contactForm" data-to="info@obcido.com" aria-label="Contact form">
       <p class="mono muted">Send a note</p>
       <div class="cf-row">
         <label>Name<input type="text" name="name" autocomplete="name" required></label>
@@ -190,6 +191,15 @@
 <!-- /@footer -->
 <script>
 document.querySelectorAll('.clock[data-tz]').forEach(c => { const t = () => c.textContent = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: c.dataset.tz }).format(new Date()) + ' local'; t(); setInterval(t, 30000); });
+</script>
+<script>
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, v = n => (f.elements[n].value || '').trim();
+  const subject = `Website enquiry: ${v('interest')} (${v('org') || v('name')})`;
+  const body = `Name: ${v('name')}\nEmail: ${v('email')}\nOrganisation: ${v('org')}\nInterested in: ${v('interest')}\n\n${v('msg')}`;
+  location.href = `mailto:${f.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
 </script>
 </body>
 </html>
