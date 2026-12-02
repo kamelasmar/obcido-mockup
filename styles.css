@@ -800,3 +800,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .result span { display: block; }
 .result b.todo { margin-bottom: 14px; }
 .display-sm { font-size: clamp(44px, 5.4vw, 92px); }
+
+/* Contact page */
+.contact-wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; padding: 0 var(--pad, 48px) 120px; }
+.contact-form { display: grid; gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contact-form label { display: grid; gap: 8px; font-size: 14px; font-weight: 500; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink);
+}
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.contact-form .btn { justify-self: start; }
+.contact-direct { display: grid; align-content: start; gap: 12px; }
+.cd-big { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.03em; line-height: 1.1; }
+.cd-big:hover { color: var(--blue); }
+.cd-social { display: flex; gap: 20px; }
+.cd-social a:hover { color: var(--blue); }
+@media (max-width: 860px) { .contact-wrap { grid-template-columns: 1fr; gap: 48px; } .cf-row { grid-template-columns: 1fr; } }

@@ -1,6 +1,6 @@
 // Injects shared partials between <!-- @name --> ... <!-- /@name --> markers. Idempotent: run after editing partials.
 import { readFileSync, writeFileSync } from 'node:fs';
-const pages = ['index.html', 'work.html', 'growth.html', 'strategy.html', 'build.html', 'intelligence.html', 'work/holberton-nyc.html'];
+const pages = ['index.html', 'work.html', 'growth.html', 'strategy.html', 'build.html', 'intelligence.html', 'about.html', 'contact.html', 'work/holberton-nyc.html'];
 for (const page of pages) {
   const root = '../'.repeat(page.split('/').length - 1);
   let html = readFileSync(page, 'utf8');
