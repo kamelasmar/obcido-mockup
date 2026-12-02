@@ -821,3 +821,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Three-line hero tagline: Found. Understood. Trusted. */
 .hero h1 { font-size: clamp(44px, 8.4vw, 150px); }
 .hero h1 .line:nth-child(3) span { animation-delay: 0.24s; }
+
+/* Homepage polish */
+.case-result { font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em; color: var(--blue); max-width: 30ch; }
+a.cap { color: inherit; text-decoration: none; }
+/* Testimonials: fade the old quote out before the new one fades in, so text never overlaps */
+.quote { transition: opacity 0.35s ease, transform 0.35s ease; }
+.quote.on { transition: opacity 0.45s ease 0.35s, transform 0.45s ease 0.35s; }
