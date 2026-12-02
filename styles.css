@@ -817,3 +817,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cd-social { display: flex; gap: 20px; }
 .cd-social a:hover { color: var(--blue); }
 @media (max-width: 860px) { .contact-wrap { grid-template-columns: 1fr; gap: 48px; } .cf-row { grid-template-columns: 1fr; } }
+
+/* Three-line hero tagline: Found. Understood. Trusted. */
+.hero h1 { font-size: clamp(44px, 8.4vw, 150px); }
+.hero h1 .line:nth-child(3) span { animation-delay: 0.24s; }
