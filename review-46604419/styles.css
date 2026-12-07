@@ -828,3 +828,16 @@ a.cap { color: inherit; text-decoration: none; }
 /* Testimonials: fade the old quote out before the new one fades in, so text never overlaps */
 .quote { transition: opacity 0.35s ease, transform 0.35s ease; }
 .quote.on { transition: opacity 0.45s ease 0.35s, transform 0.45s ease 0.35s; }
+/* case pages: impact text */
+.results-text { font-family: var(--display); font-weight: 600; font-size: clamp(24px, 2.8vw, 40px); line-height: 1.15; letter-spacing: -0.02em; max-width: 34ch; margin: 32px 0 0; }
+.results-note { margin: 40px 0 0; max-width: 64ch; color: var(--muted-dark); font-size: 18px; }
+/* legal + articles */
+.prose { padding: 40px var(--pad) 120px; max-width: calc(72ch + 2 * var(--pad)); }
+.prose h2 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -0.02em; line-height: 1.1; margin: 56px 0 16px; }
+.prose h3 { font-size: 20px; margin: 32px 0 10px; }
+.prose p, .prose li { font-size: 18px; line-height: 1.65; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose a { text-decoration: underline; }
+.article-meta { display: flex; gap: 16px; padding: 0 var(--pad); }
+.article-cta { background: var(--paper-2); padding: 80px var(--pad); }
+.article-cta h2 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 4vw, 60px); letter-spacing: -0.035em; line-height: 1; margin: 0 0 24px; max-width: 18ch; }
