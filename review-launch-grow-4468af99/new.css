@@ -170,7 +170,6 @@ p,dd,.ticks li{text-wrap:pretty}
 .voices.on .voices-stage{gap:0;align-items:center}.voices.on figure{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
 .voices.on figure.now{visibility:visible;opacity:1;transition:opacity .2s .3s,visibility 0s .3s}
 .voices.on blockquote{max-width:none}.voices.on figcaption{display:none}
-.voices-nav:not([hidden]){display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
 .voices-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
 .voices-tabs button{position:relative;display:flex;flex-direction:column;gap:14px;align-items:flex-start;text-align:left;background:none;border:0;border-top:2px solid var(--line-dark);padding:20px 0 0;color:var(--paper);font:inherit;font-size:15px;line-height:1.3;cursor:pointer}
 .voices-tabs img{filter:grayscale(1);opacity:.55;transition:filter .4s,opacity .4s}.voices-tabs b{display:block;font-weight:600}.voices-tabs small{color:var(--muted-dark);font-size:14px}
@@ -179,7 +178,7 @@ p,dd,.ticks li{text-wrap:pretty}
 .voices-tabs [aria-pressed=true] i{transform:scaleX(var(--p,1))}
 @keyframes word{from{opacity:0;transform:translateY(.35em);filter:blur(6px)}}
 @media (prefers-reduced-motion:no-preference){.voices.on .now blockquote span{display:inline-block;animation:word .6s var(--ease) calc(.3s + var(--n)*38ms) both}}
-@media(max-width:900px){.clients-head{grid-template-columns:1fr}.belt li{height:104px}.voices-nav:not([hidden]){grid-template-columns:1fr}.voices-tabs{gap:10px}.voices-tabs button{padding-top:14px}.voices-tabs button>span{display:none}.voices-tabs img{width:44px;height:44px}.voices.on figcaption{display:flex}.voices.on figcaption img{display:none}.voices-play{justify-self:start}}
+@media(max-width:900px){.clients-head{grid-template-columns:1fr}.belt li{height:104px}.voices-tabs{gap:10px}.voices-tabs button{padding-top:14px}.voices-tabs button>span{display:none}.voices-tabs img{width:44px;height:44px}.voices.on figcaption{display:flex}.voices.on figcaption img{display:none}}
 
 /* Milestones: the line fills and the year changes as you scroll */
 .story{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;padding:clamp(80px,9vw,140px) var(--pad)}
@@ -198,7 +197,6 @@ p,dd,.ticks li{text-wrap:pretty}
 .story.on .ms:not(.lit)::before{background:#c3c4c2}
 .story.on .ms>*{transition:opacity .6s var(--ease),transform .6s var(--ease)}.story.on .ms:not(.lit)>*{opacity:.28;transform:translateX(14px)}
 @media(max-width:900px){.story{grid-template-columns:1fr;gap:40px}.story-side{position:static}.story-year{display:none}.story-main{padding-left:34px}.ms::before{left:-34px}.yr h3{font-size:52px;letter-spacing:-.05em;line-height:1;color:var(--blue)}.yr+.yr{margin-top:48px}}
-.voices-play{border:1px solid rgba(255,255,255,.35);color:var(--paper)}.voices-play:hover{border-color:var(--paper)}
 
 /* Communitech Labs lockup: approved files only, 120px wide at least, half the mark's height clear on every side */
 .cl-logo{display:inline-block;flex:none}.cl-logo img{display:block;width:200px;height:auto}.cl-logo.big img{width:300px;max-width:100%}

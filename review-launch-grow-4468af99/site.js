@@ -213,21 +213,20 @@ document.querySelectorAll('canvas[data-numbers]').forEach(cv => {
   if (!still) new IntersectionObserver(([e]) => { on = e.isIntersecting; last = undefined; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop); }, { threshold: .4 }).observe(cv.parentNode.parentNode);
 });
 
-// Testimonials: one at a time, moving on by themselves until paused
+// Testimonials: one at a time, moving on by themselves. They wait while the pointer or keyboard is on them
 document.querySelectorAll('[data-voices]').forEach(box => {
-  const figs = [...box.querySelectorAll('figure')], tabs = [...box.querySelectorAll('.voices-tabs button')], play = box.querySelector('.voices-play');
+  const figs = [...box.querySelectorAll('figure')], tabs = [...box.querySelectorAll('.voices-tabs button')];
   const still = !document.documentElement.classList.contains('motion'), HOLD = 7500;
-  let at = 0, spent = 0, last, raf, seen = false, over = false, stopped = still;
+  let at = 0, spent = 0, last, raf, seen = false, over = false, keys = false;
   figs.forEach(f => f.querySelectorAll('blockquote span').forEach((w, i) => w.style.setProperty('--n', i)));
-  const show = i => { at = (i + figs.length) % figs.length; spent = 0; figs.forEach((f, k) => f.classList.toggle('now', k === at)); tabs.forEach((t, k) => { t.setAttribute('aria-pressed', k === at); t.style.setProperty('--p', still || stopped ? 1 : 0); }); };
-  const label = () => { play.textContent = stopped ? 'Play' : 'Pause'; };
-  const loop = t => { if (!seen) return; const dt = Math.min(60, t - (last ?? t)); last = t; if (!stopped && !over) { spent += dt; if (spent >= HOLD) show(at + 1); tabs[at].style.setProperty('--p', spent / HOLD); } raf = requestAnimationFrame(loop); };
-  box.classList.add('on'); box.querySelector('.voices-nav').hidden = false; play.hidden = still; label(); show(0);
-  tabs.forEach((t, i) => t.addEventListener('click', () => { stopped = true; label(); show(i); }));
-  play.addEventListener('click', () => { stopped = !stopped; label(); tabs[at].style.setProperty('--p', stopped ? 1 : 0); spent = 0; });
-  const stage = box.querySelector('.voices-stage'); stage.addEventListener('mouseenter', () => (over = true)); stage.addEventListener('mouseleave', () => (over = false));
+  const show = i => { at = (i + figs.length) % figs.length; spent = 0; figs.forEach((f, k) => f.classList.toggle('now', k === at)); tabs.forEach((t, k) => { t.setAttribute('aria-pressed', k === at); t.style.setProperty('--p', still ? 1 : 0); }); };
+  const loop = t => { if (!seen) return; const dt = Math.min(60, t - (last ?? t)); last = t; if (!over && !keys) { spent += dt; if (spent >= HOLD) show(at + 1); tabs[at].style.setProperty('--p', spent / HOLD); } raf = requestAnimationFrame(loop); };
+  box.classList.add('on'); box.querySelector('.voices-nav').hidden = false; show(0);
+  tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+  const stage = box.querySelector('.voices-stage'); box.addEventListener('pointerenter', e => (over = e.pointerType === 'mouse')); box.addEventListener('pointerleave', () => (over = false));
+  box.addEventListener('focusin', e => (keys = e.target.matches(':focus-visible'))); box.addEventListener('focusout', () => (keys = false));
   let x0; stage.addEventListener('touchstart', e => (x0 = e.touches[0].clientX), { passive: true });
-  stage.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) { stopped = true; label(); show(at + (d < 0 ? 1 : -1)); } });
+  stage.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 45) show(at + (d < 0 ? 1 : -1)); });
   if (!still) new IntersectionObserver(([e]) => { if (e.isIntersecting === seen) return; seen = e.isIntersecting; last = undefined; cancelAnimationFrame(raf); if (seen) { if (!spent) show(at); raf = requestAnimationFrame(loop); } }, { threshold: .3 }).observe(box);
 });
 
