@@ -200,6 +200,11 @@ p,dd,.ticks li{text-wrap:pretty}
 @media(max-width:900px){.story{grid-template-columns:1fr;gap:40px}.story-side{position:static}.story-year{display:none}.story-main{padding-left:34px}.ms::before{left:-34px}.yr h3{font-size:52px;letter-spacing:-.05em;line-height:1;color:var(--blue)}.yr+.yr{margin-top:48px}}
 .voices-play{border:1px solid rgba(255,255,255,.35);color:var(--paper)}.voices-play:hover{border-color:var(--paper)}
 
+/* Communitech Labs lockup: approved files only, 120px wide at least, half the mark's height clear on every side */
+.cl-logo{display:inline-block;flex:none}.cl-logo img{display:block;width:200px;height:auto}.cl-logo.big img{width:300px;max-width:100%}
+.with{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:36px}.with>span{color:var(--muted-dark);font-size:16px}
+.on-ink .cl-logo.big{margin-top:40px}
+
 /* Motion: quiet entrances, one easing. Everything is visible without JavaScript or with reduced motion on. */
 .reveal{transform:translateY(16px);transition-duration:.7s}
 html:not(.motion) .reveal{opacity:1;transform:none}
